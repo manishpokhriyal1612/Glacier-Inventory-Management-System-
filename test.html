@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#1a2438",
+                    "outline": "#4a6070",
+                    "on-primary-container": "#c8eaff",
+                    "primary-container": "#0e4d6e",
+                    "on-secondary-container": "#c0d8e8",
+                    "primary-fixed-dim": "#7dd3fc",
+                    "on-secondary": "#001f2e",
+                    "inverse-primary": "#0a4c6e",
+                    "tertiary-container": "#3d2060",
+                    "on-secondary-fixed-variant": "#2a4a5e",
+                    "tertiary-fixed": "#e8d0ff",
+                    "secondary-fixed": "#c0d8e8",
+                    "inverse-on-surface": "#0a0e1a",
+                    "primary-fixed": "#c8eaff",
+                    "on-primary-fixed": "#001f2e",
+                    "on-background": "#e0e8f0",
+                    "error": "#ff6b6b",
+                    "surface-dim": "#0f1524",
+                    "tertiary-fixed-dim": "#c8a0f0",
+                    "on-error-container": "#ffb3b3",
+                    "secondary-fixed-dim": "#88b4cc",
+                    "surface-tint": "#7dd3fc",
+                    "on-tertiary-container": "#e8d0ff",
+                    "inverse-surface": "#e0e8f0",
+                    "surface": "#0f1524",
+                    "on-tertiary-fixed-variant": "#4d2a73",
+                    "outline-variant": "#2a3a48",
+                    "on-primary-fixed-variant": "#004d73",
+                    "on-secondary-fixed": "#0d1f2b",
+                    "tertiary": "#c8a0f0",
+                    "surface-variant": "#1a2438",
+                    "on-primary": "#001f2e",
+                    "on-error": "#1a0000",
+                    "surface-container-highest": "#202c42",
+                    "secondary-container": "#1a3a4e",
+                    "on-surface-variant": "#a0b4c4",
+                    "surface-container-lowest": "#0a0e1a",
+                    "surface-container-low": "#111828",
+                    "surface-container": "#141c2e",
+                    "on-tertiary": "#1a002e",
+                    "background": "#0a0e1a",
+                    "secondary": "#88b4cc",
+                    "error-container": "#3d1414",
+                    "surface-container-high": "#1a2438",
+                    "primary": "#7dd3fc",
+                    "on-surface": "#e0e8f0",
+                    "on-tertiary-fixed": "#1a002e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "1rem",
+                    "xl": "1.5rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0a0e1a;
+            color: #e0e8f0;
+            font-family: 'Inter', sans-serif;
+        }
+        .glass-card {
+            background: rgba(15, 21, 36, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(125, 211, 252, 0.1);
+        }
+        .glass-card-elevated {
+            background: rgba(15, 21, 36, 0.75);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(125, 211, 252, 0.15);
+        }
+        .glow-subtle {
+            box-shadow: 0 0 30px rgba(125, 211, 252, 0.05);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="antialiased">
+<!-- SideNavBar Shell -->
+<nav class="flex flex-col h-full fixed left-0 top-0 h-screen w-64 border-r border-white/5 bg-slate-950/60 backdrop-blur-xl font-inter antialiased shadow-[0_0_30px_rgba(125,211,252,0.05)] z-50">
+<div class="p-6">
+<h1 class="text-2xl font-semibold tracking-tight text-sky-300">Glacier Inventory</h1>
+<p class="text-xs text-slate-500 mt-1">Warehouse Admin</p>
+</div>
+<div class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-sm font-medium">Products</span>
+</a>
+<!-- Active Tab: Suppliers -->
+<a class="flex items-center gap-3 px-4 py-3 bg-sky-400/10 text-sky-300 border-r-2 border-sky-300 transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">factory</span>
+<span class="text-sm font-medium">Suppliers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">warehouse</span>
+<span class="text-sm font-medium">Stock</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-medium">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300 active:scale-95" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-sm font-medium">Deliverables</span>
+</a>
+</div>
+<div class="px-4 py-6">
+<button class="w-full py-3 px-4 rounded-lg bg-sky-400/10 border border-sky-300/30 text-sky-300 text-sm font-semibold flex items-center justify-center gap-2 hover:bg-sky-400/20 transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+                Quick Scan
+            </button>
+</div>
+<div class="px-3 pb-6 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:text-sky-200 hover:bg-white/5 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-sm font-medium">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center w-full px-8 py-4 bg-slate-950/40 backdrop-blur-lg border-b border-white/5 font-inter text-sm sticky top-0 z-40">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-sky-300">search</span>
+<input class="w-full bg-white/5 border border-white/10 rounded-full py-2 pl-10 pr-4 text-on-surface placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-sky-400/30 focus:border-sky-400/30 transition-all" placeholder="Search suppliers, categories, or regions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-sky-200 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-sky-400 rounded-full border-2 border-[#0a0e1a]"></span>
+</button>
+<button class="text-slate-400 hover:text-sky-200 transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-white/10"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-semibold text-sky-200">Alex Rivers</p>
+<p class="text-[10px] text-slate-500">Warehouse Admin</p>
+</div>
+<img alt="Admin profile" class="w-8 h-8 rounded-full border border-sky-400/20" data-alt="close up professional portrait of a tech administrator with clean short hair and a focused friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBivYchzU8ImmnGBttH6_M8duHOVx8joHdjhIdfzhW7jrr6_M3BmB3UAIdK3fTxHQi7nqdGf3yHg6i7DE2oFr2ijIoKQ0_ISxT6Vpye5lkPTd0HvVkmIZoeuf27psghpZM-20Ejb0gupGsvizEOGzBq5n_LBYzVMioRtcHIndlHn9hBGbZssWvUzxiUz6AKj38L7yfNbU9MzwUyg_wlFnrEEnrCqgoaEl5T4cWAJ-3PNDQJ0XlsyNt4e8_DC5J8HyF4J5m5_0wlcMF4"/>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-3xl font-bold tracking-tight text-white">Supplier Directory</h2>
+<p class="text-slate-400 mt-2">Manage 48 global partners and vendor relationships</p>
+</div>
+<div class="flex gap-3">
+<button class="glass-card px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 text-slate-300 hover:text-white hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                        Filters
+                    </button>
+<button class="bg-primary-container/40 border border-primary text-primary px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-primary-container/60 transition-all glow-subtle">
+<span class="material-symbols-outlined text-lg">person_add</span>
+                        Onboard Supplier
+                    </button>
+</div>
+</div>
+<!-- Bento Grid of Suppliers -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Supplier Card 1 -->
+<div class="glass-card rounded-xl p-6 glow-subtle group hover:border-sky-300/30 transition-all duration-500">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-sky-400/10 flex items-center justify-center border border-sky-400/20">
+<span class="material-symbols-outlined text-sky-300">precision_manufacturing</span>
+</div>
+<div class="flex items-center gap-1 bg-white/5 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-xs text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-slate-200">4.9</span>
+</div>
+</div>
+<h3 class="text-lg font-bold text-white mb-1">Arctic Components Ltd.</h3>
+<div class="flex items-center gap-2 text-slate-500 text-xs mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Oslo, Norway
+                    </div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Contact</span>
+<span class="text-sky-200 font-medium">Erik Vang</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Last Order</span>
+<span class="text-slate-200">Oct 12, 2023</span>
+</div>
+<div class="pt-2">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-sky-950/40 text-sky-400 border border-sky-400/20">Hardware</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-sky-950/40 text-sky-400 border border-sky-400/20">Cooling</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/5 flex gap-3">
+<button class="flex-1 text-center py-2 text-xs font-semibold text-slate-400 bg-white/5 rounded hover:text-white hover:bg-white/10 transition-all">Details</button>
+<button class="flex-1 text-center py-2 text-xs font-semibold text-sky-300 bg-sky-400/10 rounded border border-sky-400/20 hover:bg-sky-400/20 transition-all">New Order</button>
+</div>
+</div>
+<!-- Supplier Card 2 -->
+<div class="glass-card rounded-xl p-6 glow-subtle group hover:border-sky-300/30 transition-all duration-500">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-tertiary-container/30 flex items-center justify-center border border-tertiary/20">
+<span class="material-symbols-outlined text-tertiary">science</span>
+</div>
+<div class="flex items-center gap-1 bg-white/5 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-xs text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-slate-200">4.7</span>
+</div>
+</div>
+<h3 class="text-lg font-bold text-white mb-1">CryoSynth Polymers</h3>
+<div class="flex items-center gap-2 text-slate-500 text-xs mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Munich, Germany
+                    </div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Contact</span>
+<span class="text-sky-200 font-medium">Elena Fischer</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Last Order</span>
+<span class="text-slate-200">Sep 28, 2023</span>
+</div>
+<div class="pt-2">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-tertiary-container/20 text-tertiary border border-tertiary/20">Synthetics</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-tertiary-container/20 text-tertiary border border-tertiary/20">Insulation</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/5 flex gap-3">
+<button class="flex-1 text-center py-2 text-xs font-semibold text-slate-400 bg-white/5 rounded hover:text-white hover:bg-white/10 transition-all">Details</button>
+<button class="flex-1 text-center py-2 text-xs font-semibold text-sky-300 bg-sky-400/10 rounded border border-sky-400/20 hover:bg-sky-400/20 transition-all">New Order</button>
+</div>
+</div>
+<!-- Supplier Card 3 -->
+<div class="glass-card rounded-xl p-6 glow-subtle group hover:border-sky-300/30 transition-all duration-500">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-sky-400/10 flex items-center justify-center border border-sky-400/20">
+<span class="material-symbols-outlined text-sky-300">cable</span>
+</div>
+<div class="flex items-center gap-1 bg-white/5 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-xs text-yellow-400" style="font-variation-settings: 'FILL' 1;">star_half</span>
+<span class="text-xs font-bold text-slate-200">4.2</span>
+</div>
+</div>
+<h3 class="text-lg font-bold text-white mb-1">Nexus Flow Systems</h3>
+<div class="flex items-center gap-2 text-slate-500 text-xs mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Singapore
+                    </div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Contact</span>
+<span class="text-sky-200 font-medium">Chen Wei</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Last Order</span>
+<span class="text-slate-200">Oct 05, 2023</span>
+</div>
+<div class="pt-2">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-sky-950/40 text-sky-400 border border-sky-400/20">Electronics</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-sky-950/40 text-sky-400 border border-sky-400/20">Sensors</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/5 flex gap-3">
+<button class="flex-1 text-center py-2 text-xs font-semibold text-slate-400 bg-white/5 rounded hover:text-white hover:bg-white/10 transition-all">Details</button>
+<button class="flex-1 text-center py-2 text-xs font-semibold text-sky-300 bg-sky-400/10 rounded border border-sky-400/20 hover:bg-sky-400/20 transition-all">New Order</button>
+</div>
+</div>
+<!-- Supplier Card 4 -->
+<div class="glass-card rounded-xl p-6 glow-subtle group hover:border-sky-300/30 transition-all duration-500">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 rounded-lg bg-sky-400/10 flex items-center justify-center border border-sky-400/20">
+<span class="material-symbols-outlined text-sky-300">shield</span>
+</div>
+<div class="flex items-center gap-1 bg-white/5 px-2 py-1 rounded-md">
+<span class="material-symbols-outlined text-xs text-yellow-400" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs font-bold text-slate-200">5.0</span>
+</div>
+</div>
+<h3 class="text-lg font-bold text-white mb-1">Titan Alloy Works</h3>
+<div class="flex items-center gap-2 text-slate-500 text-xs mb-4">
+<span class="material-symbols-outlined text-sm">location_on</span>
+                        Pittsburgh, USA
+                    </div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Contact</span>
+<span class="text-sky-200 font-medium">Sarah Miller</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-400">Last Order</span>
+<span class="text-slate-200">Aug 21, 2023</span>
+</div>
+<div class="pt-2">
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-sky-950/40 text-sky-400 border border-sky-400/20">Raw Metal</span>
+<span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 rounded bg-sky-950/40 text-sky-400 border border-sky-400/20">Chassis</span>
+</div>
+</div>
+</div>
+<div class="mt-6 pt-6 border-t border-white/5 flex gap-3">
+<button class="flex-1 text-center py-2 text-xs font-semibold text-slate-400 bg-white/5 rounded hover:text-white hover:bg-white/10 transition-all">Details</button>
+<button class="flex-1 text-center py-2 text-xs font-semibold text-sky-300 bg-sky-400/10 rounded border border-sky-400/20 hover:bg-sky-400/20 transition-all">New Order</button>
+</div>
+</div>
+<!-- Stats/Visual Card -->
+<div class="glass-card-elevated rounded-xl p-1 md:col-span-2 overflow-hidden relative group">
+<div class="absolute inset-0 z-0 opacity-30">
+<div class="absolute inset-0 bg-gradient-to-br from-sky-500/20 to-transparent"></div>
+</div>
+<div class="relative z-10 flex flex-col md:flex-row h-full">
+<div class="p-8 md:w-1/2 flex flex-col justify-center">
+<span class="text-sky-400 text-xs font-bold uppercase tracking-widest mb-2">Performance Analytics</span>
+<h3 class="text-2xl font-bold text-white mb-4">Supplier Fulfillment Rate</h3>
+<p class="text-slate-400 text-sm mb-6 leading-relaxed">Average fulfillment across all vendors has increased by 12% this quarter. Arctic Components remains our top-tier performer with 99.8% uptime.</p>
+<div class="flex gap-8">
+<div>
+<p class="text-3xl font-bold text-sky-300">96.4%</p>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Avg. Reliability</p>
+</div>
+<div>
+<p class="text-3xl font-bold text-tertiary">3.2 Days</p>
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-tight">Avg. Lead Time</p>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 h-48 md:h-full min-h-[200px] bg-slate-900/50 relative">
+<img alt="Modern warehouse logistics" class="w-full h-full object-cover opacity-60 mix-blend-overlay grayscale hover:grayscale-0 transition-all duration-700" data-alt="cinematic shot of a high-tech automated warehouse with rows of inventory and blue industrial lighting reflecting on polished concrete floor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1GtFxWnps9SEp936cW5jDcEiqcHn376YVVkmQObdmAFXxuBRyaAR1m7J_s2USGrs3H_XF9BopI0NsKn9yHxKxrobk6iCvy1xYCx6HHxt6ZKvtQfoYiMrk6sBOd-V-54-fr4mkOaBrt7-vQANme4bpwaqfwP0B1fgREq5Nz0K76ghvZYrtWHeZvcd31zZnA91KFJWoMZVPMHT320aZsiCsqcLUCrldodqmGYjIxZY0cYz-icsbtQQtydb8DseXQMCqjBbL5mnX1lOC"/>
+<div class="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-slate-950/80"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Detailed List Layout (Asymmetric Pattern) -->
+<div class="mt-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-xl font-bold text-white">Recent Vendor Activity</h3>
+<a class="text-sky-400 text-sm font-medium hover:underline" href="#">View All History</a>
+</div>
+<div class="glass-card rounded-xl overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white/5 border-b border-white/5">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Vendor</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Active Contracts</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Volume (MTD)</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-white/5">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-sky-900/30 flex items-center justify-center text-sky-400 font-bold text-xs">AC</div>
+<div>
+<p class="text-sm font-semibold text-white">Arctic Components</p>
+<p class="text-[10px] text-slate-500">Last seen: 2h ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/10 text-green-400 border border-green-500/20 uppercase tracking-tighter">Verified</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-300">14 Active</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[100px] bg-white/5 h-1 rounded-full overflow-hidden">
+<div class="bg-sky-400 h-full w-[85%]"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-sky-300 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-tertiary-container/30 flex items-center justify-center text-tertiary font-bold text-xs">CP</div>
+<div>
+<p class="text-sm font-semibold text-white">CryoSynth Polymers</p>
+<p class="text-[10px] text-slate-500">Last seen: 1d ago</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase tracking-tighter">Review Pending</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-300">6 Active</td>
+<td class="px-6 py-4">
+<div class="w-full max-w-[100px] bg-white/5 h-1 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[42%]"></div>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-500 hover:text-sky-300 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Hidden on Mobile per Shell rules) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-sky-300 text-slate-950 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-2xl group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</body></html>
